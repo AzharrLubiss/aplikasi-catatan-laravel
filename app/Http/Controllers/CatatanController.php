@@ -215,7 +215,12 @@ class CatatanController extends Controller
     public function import(Request $request)
     {
         $request->validate([
-            'file' => 'required|mimes:csv,txt|max:2048'
+            'file' => 'required|file|mimes:csv,txt|max:2048'
+        ], [
+            'file.required' => 'File CSV wajib diunggah.',
+            'file.file' => 'Unggahan harus berupa file.',
+            'file.mimes' => 'File harus berformat CSV atau TXT.',
+            'file.max' => 'Ukuran file maksimal 2MB.'
         ]);
 
         $file = $request->file('file');
